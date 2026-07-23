@@ -24,6 +24,7 @@ folder and copy the skills I name into ~/.claude/skills/
 | `bake` | Turns a rambled task into a long autonomous run: Claude extracts a checkable rubric, works in phases with cheap subagents, and only comes back when the rubric passes. |
 | `decks` | A locked slide-deck house style (GOV.UK blue × Tufte restraint) with a 16:9 template, paged browser viewer, and an HTML→PDF renderer. See `deck/` for it in use. |
 | `voice` | Drafts messages, pitches and replies in *your* voice, from a voice pack mined from your real sent writing. Run `BOOTSTRAP.md` once to mine the pack — it stays private on your machine. |
+| `co-thinker` | A second-person thinking partner: brain-dump capture, atomic-note distillation, and a regenerated "current state" across sessions on a project. Also available standalone — see its README. |
 | `govuk-style` | Writes prose in GOV.UK/GDS house style: plain English, front-loaded, active voice. |
 | `simple-english` | Rewrites technical text to the ASD-STE100 Simplified Technical English rules. De-slops anything. By AminBlg — see `CREDITS.md`. |
 | `i-have-adhd` | Shapes every reply so an ADHD brain can act on it: next action first, numbered steps, no preamble. By Ayoub Ghriss — see `CREDITS.md`. |
