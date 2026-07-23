@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>large-skills — what's inside</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  html, body { background: #e9ebed; }
+  .deck-stage {
+    transform-origin: top left;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .slide--hidden { display: none !important; }
+  .deck-chrome {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: rgba(11, 12, 12, 0.92);
+    color: #ffffff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    z-index: 1000;
+    user-select: none;
+  }
+  .deck-chrome button {
+    background: none;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .deck-chrome button:hover { background: rgba(255,255,255,0.15); }
+  .deck-chrome .counter { min-width: 70px; text-align: center; letter-spacing: 0.02em; }
+  code { font-family: Helvetica, Arial, sans-serif; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="deck-stage" id="deckStage">
+
+<!-- SLIDE 1 -- title -->
+<section class="slide title-slide" id="slide-1">
+  <div class="deck-title">large-skills</div>
+  <hr class="title-rule">
+  <div class="deck-sub">A working Claude Code setup, shared</div>
+  <div class="deck-byline">Skills, guides and patterns from months of daily use, cleaned of anything personal — github.com/alex-is-learning/large-skills</div>
+  <div class="foot"><span>large-skills</span><span>1</span></div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide slide--hidden" id="slide-2">
+  <h1 class="slide-title">Built for non-programmers who rely on Claude for all the code</h1>
+  <hr class="title-rule">
+  <p class="body">Coaches, operators, solo builders — anyone running their work through Claude rather than writing it themselves. Nothing here assumes you can read a diff and judge it.</p>
+  <p class="body">This repo is the setup behind that: skills, guides and patterns pulled out of several months of actually running a one-person business this way.</p>
+  <p class="body">What's already solved, so you don't start from a blank page:</p>
+  <ul class="list">
+    <li>A git-backed vault and standing instructions, set up once</li>
+    <li>A locked visual style for anything you present</li>
+    <li>Drafting in your own voice, not a generic one</li>
+    <li>Two more skills, already built and vetted by someone else</li>
+  </ul>
+  <p class="closing">The point: start from a working setup, not from zero.</p>
+  <div class="foot"><span>large-skills</span><span>2</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide slide--hidden" id="slide-3">
+  <h1 class="slide-title">Two files come before any skill install</h1>
+  <hr class="title-rule">
+  <ol class="steps">
+    <li>
+      <span class="num">1</span>
+      <span class="step-title">Back your vault with a private GitHub repo</span>
+      <span class="step-body"><code>guides/vault-git-setup.md</code> — Claude does it, about 10 minutes. Every change tracked, an off-site copy the day the laptop dies.</span>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <span class="step-title">Create <code>~/.claude/CLAUDE.md</code> from the starter</span>
+      <span class="step-body"><code>guides/claude-md-starter.md</code> — standing instructions Claude reads at the start of every session, in every project.</span>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <span class="step-title">Add the git habit to that same file</span>
+      <span class="step-body">One line — commit and push at the end of any session that changed files — so backups stop depending on you remembering to ask.</span>
+    </li>
+  </ol>
+  <p class="body muted">Both are plain instructions handed to Claude — you watch it work and approve the one interactive step (signing in to GitHub).</p>
+  <p class="closing">The highest-leverage file on the machine.</p>
+  <div class="foot"><span>large-skills</span><span>3</span></div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide slide--hidden" id="slide-4">
+  <h1 class="slide-title">Six skills, one folder — copy in and invoke with /name</h1>
+  <hr class="title-rule">
+  <table class="data">
+    <thead>
+      <tr><th>Skill</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-label key">bake</td><td>Rambled task &rarr; long autonomous run against a checkable rubric</td></tr>
+      <tr><td class="row-label key">decks</td><td>This locked house style plus renderer — this deck is the demo</td></tr>
+      <tr><td class="row-label key">voice</td><td>Drafts in your voice, from a mined pack that stays private</td></tr>
+      <tr><td class="row-label">govuk-style</td><td>Plain-English prose — GOV.UK / GDS house style</td></tr>
+      <tr><td class="row-label">simple-english</td><td>ASD-STE100 de-slopping — by AminBlg</td></tr>
+      <tr><td class="row-label">i-have-adhd</td><td>Replies an ADHD brain can act on — by Ayoub Ghriss</td></tr>
+    </tbody>
+  </table>
+  <p class="closing">All live in <code>~/.claude/skills/</code> — copy the folder, invoke with /name.</p>
+  <div class="foot"><span>large-skills</span><span>4</span></div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide slide--hidden" id="slide-5">
+  <h1 class="slide-title">voice mines your writing once, then checks every draft against it</h1>
+  <hr class="title-rule">
+  <ol class="steps">
+    <li>
+      <span class="num">1</span>
+      <span class="step-title">Mine</span>
+      <span class="step-body">30–100 pieces of your real sent writing, once — <code>BOOTSTRAP.md</code>.</span>
+    </li>
+    <li>
+      <span class="num">2</span>
+      <span class="step-title">Pack</span>
+      <span class="step-body"><code>voice.md</code> — voice DNA, verbatim exemplars, antipatterns.</span>
+    </li>
+    <li>
+      <span class="num">3</span>
+      <span class="step-title">Check</span>
+      <span class="step-body">Every draft is checked against the pack before it's shown to you.</span>
+    </li>
+    <li>
+      <span class="num">4</span>
+      <span class="step-title">Learn</span>
+      <span class="step-body">Your edits become learned rules, appended to the pack over time.</span>
+    </li>
+  </ol>
+  <p class="closing"><code>voice.md</code> is gitignored — your writing never leaves your machine.</p>
+  <div class="foot"><span>large-skills</span><span>5</span></div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide slide--hidden" id="slide-6">
+  <h1 class="slide-title">Other people's skills are worth standing on too</h1>
+  <hr class="title-rule">
+  <p class="body">Matt Pocock's collection is large and well-built — two highlights for non-programmers:</p>
+  <ul class="list">
+    <li><strong>grill-me</strong> — Claude interviews you relentlessly about a plan before you commit to it.</li>
+    <li><strong>wayfinder</strong> — maps a chunk of work too big for one session into small tickets, then works through them.</li>
+    <li><strong>writing-great-skills</strong> — teaches Claude to write good new skills, which is how a collection like this one grows.</li>
+  </ul>
+  <p class="body muted">The full engineering suite (to-spec, to-tickets, triage, tdd) is aimed at software projects — worth it later if you start maintaining real tools.</p>
+  <p class="body">Same install pattern as the skills above: tell Claude Code to clone the repo and copy the folder into <code>~/.claude/skills/</code>.</p>
+  <p class="closing">Full links: <code>guides/third-party-skills.md</code> and <code>CREDITS.md</code>.</p>
+  <div class="foot"><span>large-skills</span><span>6</span></div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide slide--hidden" id="slide-7">
+  <h1 class="slide-title">Clone it, copy what fits</h1>
+  <hr class="title-rule">
+  <div class="callout">
+    <p class="body" style="margin-bottom: 0;">Clone https://github.com/alex-is-learning/large-skills to a temporary<br>folder and copy the skills I name into ~/.claude/skills/</p>
+  </div>
+  <p class="body">Tell that to Claude Code and it does the rest — nothing to install by hand.</p>
+  <table class="data">
+    <thead>
+      <tr><th>In the repo</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="row-label key"><code>skills/</code></td><td>The six skills, ready to copy in</td></tr>
+      <tr><td class="row-label key"><code>guides/</code></td><td>Vault backup, CLAUDE.md starter, third-party skills</td></tr>
+      <tr><td class="row-label key"><code>deck/</code></td><td>This deck — made with the <code>decks</code> skill</td></tr>
+      <tr><td class="row-label key">README, CREDITS, LICENSE</td><td>Overview, credits, and the MIT text itself</td></tr>
+    </tbody>
+  </table>
+  <p class="closing">MIT. Take what fits.</p>
+  <div class="foot"><span>large-skills</span><span>7</span></div>
+</section>
+
+</div>
+
+<div class="deck-chrome">
+  <button id="prevBtn" aria-label="Previous slide">&lsaquo;</button>
+  <span class="counter" id="counter">1 / 7</span>
+  <button id="nextBtn" aria-label="Next slide">&rsaquo;</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('#deckStage .slide'));
+  var total = slides.length;
+  var current = 0;
+  var stage = document.getElementById('deckStage');
+  var counter = document.getElementById('counter');
+
+  function show(i) {
+    current = Math.max(0, Math.min(total - 1, i));
+    slides.forEach(function (s, idx) {
+      s.classList.toggle('slide--hidden', idx !== current);
+    });
+    counter.textContent = (current + 1) + ' / ' + total;
+  }
+
+  function scaleStage() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    show(current - 1);
+  });
+  document.getElementById('nextBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    show(current + 1);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.deck-chrome')) return;
+    show(current + 1);
+  });
+
+  window.addEventListener('resize', scaleStage);
+
+  scaleStage();
+  show(0);
+})();
+</script>
+
+</body>
+</html>
