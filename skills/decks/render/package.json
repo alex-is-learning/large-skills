@@ -1,0 +1,16 @@
+{
+  "name": "decks-html2pdf",
+  "version": "1.0.0",
+  "description": "Render an HTML deck to PDF exactly as Chrome shows it on screen",
+  "main": "html2pdf.mjs",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

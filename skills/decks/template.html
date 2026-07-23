@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  Deck starter template — "GOV.UK x Tufte" house style.
+
+  How to use:
+  1. Copy this file next to theme.css (or inline the CSS if the deck needs to
+     travel as a single self-contained file).
+  2. One <section class="slide"> per slide, 1600x900 each — everything must
+     fit; tighten spacing per-slide rather than letting content clip.
+  3. Slide titles are ACTION titles (the takeaway, sentence case), not labels.
+     Reading only the titles in order should tell the whole story.
+  4. Add the browser paging viewer (arrow keys + click + counter, one slide
+     visible at a time — see SKILL.md) before treating a deck as done.
+  5. Render:
+     node render/html2pdf.mjs deck.html deck.pdf --mode slides --width 1600
+  6. Check page count = slide count, then eyeball every page for overflow.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck title</title>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+
+<!-- SLIDE 1 -- title -->
+<section class="slide title-slide">
+  <div class="deck-title">Deck title</div>
+  <hr class="title-rule">
+  <div class="deck-sub">One-line subtitle stating what this deck is for</div>
+  <div class="deck-byline">Author &middot; audience — Month year</div>
+  <div class="foot"><span>Deck title — Month year</span><span>1</span></div>
+</section>
+
+<!-- SLIDE 2 -- content -->
+<section class="slide">
+  <h1 class="slide-title">An action title: state the slide&rsquo;s one takeaway here</h1>
+  <hr class="title-rule">
+  <p class="body">Body copy. Left-aligned, 26px, generous line-height. Use <strong>bold + blue</strong> only for the single load-bearing phrase — at most ~10% of the slide.</p>
+  <ul class="list">
+    <li>Grouped items sit close together (tight gap)</li>
+    <li>Unrelated groups get at least twice the space between them</li>
+    <li>Whitespace does the grouping — no boxes, no borders</li>
+  </ul>
+  <p class="closing">One emphasised takeaway line per slide, if the slide needs it.</p>
+  <div class="foot"><span>Deck title — Month year</span><span>2</span></div>
+</section>
+
+</body>
+</html>

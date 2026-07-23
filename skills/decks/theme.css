@@ -1,0 +1,238 @@
+/* ==========================================================================
+   "GOV.UK × Tufte" — a slide-deck house style.
+   Pure white, near-black text, one accent colour, whitespace over boxes.
+
+   Usage: one <section class="slide"> per slide, 1600×900 each.
+   Render: node render/html2pdf.mjs deck.html deck.pdf --mode slides --width 1600
+   ========================================================================== */
+
+:root {
+  --ink: #0b0c0c;            /* primary text (GOV.UK near-black) */
+  --ink-secondary: #505a5f;  /* secondary / de-emphasised text */
+  --accent: #1d70b8;         /* the ONE accent. "Look here." Nothing else. */
+  --accent-tint: rgba(29, 112, 184, 0.06); /* enclosure tint for callouts */
+  --rule-light: #b1b4b6;     /* light grey rules (tables) */
+  --grey-data: #b1b4b6;      /* context data (bars, lines) */
+  --grey-data-dark: #8f979b; /* darker context data when two greys needed */
+  --gap-tight: 8px;          /* within a group  */
+  --gap-loose: 28px;         /* between groups — always >= 2x tight */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+
+/* ---- slide frame ---- */
+.slide {
+  width: 1600px;
+  height: 900px;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 80px 120px 72px 120px;
+}
+
+/* Title slides: vertically centred, still left-aligned (never centre text) */
+.slide.title-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ---- headings ---- */
+.slide-title {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 18px 0;
+}
+.title-rule {
+  width: 100%;
+  height: 4px;
+  background: var(--ink);
+  border: none;
+  margin: 0 0 40px 0;
+}
+.title-slide .deck-title {
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px 0;
+}
+.title-slide .title-rule { width: 150px; margin: 0 0 44px 0; }
+.title-slide .deck-sub {
+  font-size: 34px;
+  font-weight: 400;
+  margin: 0 0 48px 0;
+}
+.title-slide .deck-byline {
+  font-size: 23px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Small uppercase label — use ONLY when it says something the title doesn't */
+.kicker {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin: 0 0 14px 0;
+}
+
+/* ---- prose ---- */
+.body, p.body {
+  font-size: 26px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 24px 0;
+  text-align: left;
+  max-width: 1360px;
+}
+.body strong { font-weight: 700; color: var(--accent); }
+.muted { color: var(--ink-secondary); }
+
+/* Takeaway / closing line — the one emphasised line on a slide */
+.closing {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 14px;
+}
+
+/* ---- quote ---- */
+.quote {
+  border-left: 4px solid var(--accent);
+  padding-left: 32px;
+  margin: 0 0 32px 0;
+  font-size: 34px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---- lists ---- */
+ul.list, ol.steps {
+  margin: 0 0 26px 0;
+  padding: 0;
+  list-style: none;
+}
+ul.list li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 26px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+ul.list li::before {
+  content: "\2014";
+  position: absolute;
+  left: 0;
+  color: var(--ink-secondary);
+}
+ol.steps li {
+  position: relative;
+  padding-left: 52px;
+  margin-bottom: 24px;
+}
+ol.steps li .num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+}
+ol.steps li .step-title {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+ol.steps li .step-body {
+  font-size: 23px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---- tables: data stands out, not structure ----
+   No vertical rules ever. One strong rule under the header, light rules
+   between rows (or none — whitespace can do it). Generous padding. */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.data th {
+  text-align: left;
+  vertical-align: top;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 30px 12px 0;
+  border-bottom: 2px solid var(--ink);
+}
+table.data td {
+  text-align: left;
+  vertical-align: top;
+  font-size: 23px;
+  line-height: 1.45;
+  padding: 16px 30px 16px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+table.data tr:last-child td { border-bottom: none; }
+table.data .row-label { font-weight: 700; white-space: nowrap; }
+table.data .key { color: var(--accent); font-weight: 700; } /* the verdict/point column */
+
+/* ---- callout: enclosure via tint, never a stroked border ---- */
+.callout {
+  background: var(--accent-tint);
+  padding: 24px 32px;
+  margin: 0 0 26px 0;
+}
+
+/* ---- chart labels (inline SVG charts) ----
+   Charts: no borders, no gridlines, no legends. Grey data + ONE blue series.
+   Bars zero-baselined. Labels direct, horizontal, colour-matched. */
+.chart-note {
+  font-size: 18px;
+  color: var(--ink-secondary);
+  margin-top: 12px;
+}
+svg text {
+  font-family: Helvetica, Arial, sans-serif;
+}
+svg .axis-label   { font-size: 20px; fill: var(--ink-secondary); }
+svg .value-label  { font-size: 20px; font-weight: 700; fill: var(--ink); }
+svg .value-label.key { fill: var(--accent); }
+svg .series-label { font-size: 21px; font-weight: 700; }
+svg .series-label.context { fill: var(--grey-data-dark); font-weight: 400; }
+svg .series-label.key { fill: var(--accent); }
+svg .annotation   { font-size: 19px; fill: var(--ink); }
+
+/* ---- footer ---- */
+.foot {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+/* ---- small print ---- */
+.small-note {
+  font-size: 18px;
+  color: var(--ink-secondary);
+  margin-top: 34px;
+}
