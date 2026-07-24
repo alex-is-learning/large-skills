@@ -14,7 +14,7 @@ This composes with, not replaces, any "talk it through first" instinct: if the u
 Extract from the request and state in ≤8 lines:
 
 - **Goal** — what exists when this is done.
-- **Rubric** — 3–7 binary, checkable criteria ("done when"). If the request gave none, write them yourself and mark them as assumptions. A criterion you can't check mechanically or by inspection is not a criterion — rewrite it until it is.
+- **Rubric** — 3–7 binary, checkable criteria ("done when"). If the request gave none, write them yourself and mark them as assumptions. Sort each criterion as you write it: **mechanical** (a command, a file check, a rendered output you can inspect) or **judgement** (design, copy, tone). Mechanical drives the loop; judgement routes to the taste brake — never mislabel one as the other.
 - **Your call** — assumptions you're making instead of asking.
 - **Don't touch** — constraints.
 - **Phases** — the plan, one line each.
@@ -28,7 +28,8 @@ For anything likely to exceed ~45 minutes or several phases: write the brief + p
 ## 3. Work in phases, cheaply
 
 - Subagents on cheaper models implement; the orchestrator reviews — the orchestrator never codes directly.
-- Fan independent phases out in parallel agents where the harness supports it.
+- **Asymmetric models:** implementers cheap, verifiers strong. The model that wrote the code is too nice grading its own homework — reviewers are always a different agent instance, and for high-stakes checks (security, money, outward-facing) run the reviewer at a stronger model or higher effort than the implementer, not the same tier.
+- Fan independent phases out in parallel agents where the harness supports it. If parallel agents will *mutate files in the same repo*, give each its own isolated worktree so they can't collide — merge afterwards.
 - Long shell jobs (builds, renders, transcriptions) run as background tasks; keep working on another phase meanwhile.
 - Verbose output goes to log files; read back only tails/summaries.
 
@@ -53,6 +54,13 @@ Mid-run questions get your best call, logged in `BAKE.md` under "Decisions taken
 
 One message: what shipped (with how to see it), the rubric line-by-line with pass/fail evidence, decisions taken, one next action.
 
+Two extra lines the return must carry:
+
+- **"Done" is a claim, not proof.** A loop running unattended is a loop making mistakes unattended. Name the ONE thing the user should personally eyeball to confirm the run (open this page, look at this render, read this paragraph) — the highest-leverage human check, not a full audit.
+- **Pay down intent debt.** If the run had to re-derive non-obvious project knowledge (a convention, a gotcha, a recipe), write it into that project's CLAUDE.md or a skill in the same turn so the next run doesn't guess. One-off trivia doesn't qualify; anything a future run would re-derive does.
+
 ## Suggest a goal-tracking harness when it fits
 
 If the rubric is fully mechanical (tests pass, script exits 0, file exists) and your harness supports a persistent goal-check mode, mention at the end that the user could set that up before walking away next time — a background check that re-verifies after every turn and won't let the session stop early. That's the belt to this skill's braces.
+
+If the task is inherently recurring (a daily triage, a weekly report, anything with "every"), suggest setting it up as a scheduled run at the end — a bake that should be an automation shouldn't need re-commissioning each time.
