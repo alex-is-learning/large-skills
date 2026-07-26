@@ -6,9 +6,15 @@ Built for people who are not programmers: coaches, operators, solo builders who 
 
 ## Start here
 
-1. **Back up your vault.** If you keep notes in an Obsidian-style vault, put it under git with a private GitHub repo: `guides/vault-git-setup.md`. Ten minutes, and Claude does most of it.
-2. **Give Claude standing instructions.** Create your `~/.claude/CLAUDE.md` from the starter template: `guides/claude-md-starter.md`. This is the highest-leverage file on your machine.
-3. **Install the skills below**, then look at `guides/third-party-skills.md` for more.
+**If you are setting up from scratch — read [`setup/`](setup/) first.** It is an ordered install kit: three tiers, in the order that actually works, with an honest account of what has been deliberately left out. Start with [which track you are on](setup/00-which-track.md), because there are two kinds of person this gets handed to and only one of them should work through it.
+
+The short version of that kit:
+
+1. **Claude Code, without a terminal** — the desktop app now includes it: `setup/01-start-here.md`.
+2. **Give Claude standing instructions**: `setup/02-standing-instructions.md` has the step-by-step. The paste-ready skeleton is `starter/CLAUDE.md`; the annotated version with the reasoning is `guides/claude-md-starter.md`. This is the highest-leverage file on your machine.
+3. **Decide what Claude may do without asking**: `setup/03-permissions-and-trust.md`, and copy `starter/settings.json`.
+4. **Back up your vault.** If you keep notes in an Obsidian-style vault, put it under git with a private GitHub repo: `guides/vault-git-setup.md`. Ten minutes, and Claude does most of it.
+5. **Install the skills below**, then look at `guides/third-party-skills.md` for more.
 
 ## The skills
 
