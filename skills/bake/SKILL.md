@@ -1,6 +1,6 @@
 ---
 name: bake
-description: Turn a task or ramble into a long autonomous run — extract a checkable rubric, work in phases with cheap subagents, loop implement→verify with fresh-context reviewers until the rubric passes, and come back only when done or genuinely blocked. Use when the user says /bake, "bake this", "long-run this", or hands over any task that plausibly needs more than ~15 minutes of autonomous work.
+description: Turn a task or ramble into a long autonomous run — extract a checkable rubric, work in phases, loop implement→verify with fresh-context reviewers until the rubric passes, and come back only when done or genuinely blocked. Use when the user says /bake, "bake this", "long-run this", or hands over any task that plausibly needs more than ~15 minutes of autonomous work.
 ---
 
 # /bake — the long-run protocol
@@ -39,13 +39,14 @@ EOF
 
 When the guard releases a run (promise, brake, budget, max blocks) it runs `scripts/bake-done-notify.py`: a sound, a macOS notification, and an optional email. No action is needed from the run itself. While the guard is armed, a stop without `<promise>RUBRIC PASSES</promise>` or `<brake>…</brake>` in the final message is refused, and the unticked lines are fed back as the next prompt. Tick lines in `BAKE.md` (`- [x]`) only after the reviewer passes them. Update the Log and Decisions as you go. After any context compaction, re-read `BAKE.md` before you continue. Compaction dilutes instructions; the file is the durable memory.
 
-## 3. Work in phases, cheaply
+## 3. Work in phases
 
-- Subagents on cheaper models implement; the orchestrator reviews. The orchestrator never codes directly.
-- **Asymmetric models:** implementers cheap, verifiers strong. The model that wrote the code is too nice grading its own homework. Reviewers are always a different agent instance. For high-stakes checks (security, money, outward-facing) run the reviewer at a stronger model or higher effort than the implementer, not the same tier.
-- Fan independent phases out in parallel agents where the harness supports it. If parallel agents will *mutate files in the same repo*, give each its own isolated worktree so they cannot collide. Merge afterwards.
+- **Under Claude Code, implement the work yourself.** Do not delegate implementation or codebase investigation to a subagent: the session model is the strongest one available, and every handoff loses context. Spawn a subagent only for the fresh-context reviewer in §5, or for a truly independent parallel phase.
+- **Under Codex (handover runs), cheap implementers still apply:** sonnet-tier implements, the strongest model reviews.
+- **Reviewers are always a different agent instance.** The model that wrote the code is too nice grading its own homework. Independence is the point, not extra intelligence. For high-stakes checks (security, money, outward-facing) run the reviewer at a stronger model or higher effort than the implementer.
+- Fan out parallel agents only for phases that share no files. Use Workflow for big fan-outs (only when the user has opted in per the Workflow rules). If parallel agents mutate files in the same repo, give each `isolation: worktree` and merge afterwards.
 - Long shell jobs (builds, renders, transcriptions) run as background tasks; keep working on another phase meanwhile.
-- Verbose output goes to log files; read back only tails and summaries.
+- Verbose output goes to log files in the scratchpad; read back only tails/summaries.
 
 ## 4. Verify by exercising, per phase
 

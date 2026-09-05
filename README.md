@@ -27,7 +27,7 @@ folder and copy the skills I name into ~/.claude/skills/
 
 | Skill | What it does |
 |---|---|
-| `bake` | Turns a rambled task into a long autonomous run: Claude extracts a checkable rubric, works in phases with cheap subagents, and only comes back when the rubric passes. Ships with a Stop-hook guard (`scripts/bake-guard.py`) that refuses to end the session while rubric lines are unticked, plus a done-notifier (sound, notification, optional email). Works under Claude Code and Codex CLI. See `skills/bake/README.md`. |
+| `bake` | Turns a rambled task into a long autonomous run: Claude extracts a checkable rubric, works in phases, verifies with a fresh-context reviewer, and only comes back when the rubric passes. Ships with a Stop-hook guard (`scripts/bake-guard.py`) that refuses to end the session while rubric lines are unticked, plus a done-notifier (sound, notification, optional email). Works under Claude Code and Codex CLI. See `skills/bake/README.md`. |
 | `decks` | A locked slide-deck house style (GOV.UK blue × Tufte restraint) with a 16:9 template, paged browser viewer, and an HTML→PDF renderer. See `deck/` for it in use. |
 | `voice` | Drafts messages, pitches and replies in *your* voice, from a voice pack mined from your real sent writing. Run `BOOTSTRAP.md` once to mine the pack — it stays private on your machine. |
 | `co-thinker` | A second-person thinking partner: brain-dump capture, atomic-note distillation, and a regenerated "current state" across sessions on a project. Also available standalone — see its README. |
